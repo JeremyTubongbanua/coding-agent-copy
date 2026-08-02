@@ -29,6 +29,7 @@ require("coding-agent-copy").setup({
     base_dir = nil,
     prefix = "",
     suffix = "",
+    separator = ":",
     registers = { "+", '"' },
     notify = true,
     command = "CodingAgentCopy",
@@ -41,6 +42,7 @@ require("coding-agent-copy").setup({
 | `base_dir` | string \| fun(abs): string \| nil | `nil` | Emit the path relative to this directory. Overrides `path_style`. Passed through `expand()`, so `~` works. |
 | `prefix` | string | `""` | Prepended to the ref. Use `"@"` for `@lua/init.lua:3-7`. |
 | `suffix` | string | `""` | Appended to the ref. |
+| `separator` | string | `":"` | Sits between the path and the line numbers. `""` drops it entirely (`lua/init.lua3-7`). |
 | `registers` | string[] | `{ "+", '"' }` | Registers to write to. `"+"` is the system clipboard, `'"'` is the unnamed register. |
 | `notify` | boolean | `true` | Show the copied ref with `vim.notify`. |
 | `command` | string \| false | `"CodingAgentCopy"` | Name of the user command. `false` skips creating it. |

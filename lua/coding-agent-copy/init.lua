@@ -22,6 +22,10 @@ local defaults = {
   -- Appended to the ref.
   suffix = "",
 
+  -- Sits between the path and the line numbers. Set to "" to drop it,
+  -- or "#" for "lua/foo/init.lua#3-7".
+  separator = ":",
+
   -- Registers the ref is written to. "+" is the system clipboard,
   -- '"' is the unnamed register (so you can paste inside nvim).
   registers = { "+", '"' },
@@ -139,7 +143,9 @@ function M.ref(overrides)
     a, b = b, a
   end
 
-  local body = a == b and ("%s:%d"):format(path, a) or ("%s:%d-%d"):format(path, a, b)
+  local sep = cfg.separator or ""
+  local body = a == b and ("%s%s%d"):format(path, sep, a)
+    or ("%s%s%d-%d"):format(path, sep, a, b)
   return (cfg.prefix or "") .. body .. (cfg.suffix or ""), a, b
 end
 
@@ -170,6 +176,7 @@ local ARG_VALUES = {
   base_dir = {},
   prefix = {},
   suffix = {},
+  separator = {},
 }
 
 -- Parses `path_style=absolute prefix=@` into an overrides table.
