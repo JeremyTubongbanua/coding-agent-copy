@@ -10,38 +10,14 @@ lua/coding-agent-copy/init.lua:33-41
 
 ```lua
 return {
-  "JeremyTubongbanua/coding-agent-copy",
-  cmd = "CodingAgentCopy",
-  keys = {
-    { "<leader>y", function() require("coding-agent-copy").yank_range_ref() end, mode = "x", desc = "Yank code ref (path:lines)" },
-  },
-  opts = {},
+    "JeremyTubongbanua/coding-agent-copy",
+    cmd="CodingAgentCopy",
+    keys = {
+        { "<leader>y", function() require("coding-agent-copy").yank_range_ref() end, mode = "x", desc = "Yank code ref (path:lines)" },
+    },
+    opts = {},
 }
 ```
-
-`opts = {}` makes lazy.nvim call `setup()`. Omit it and the defaults apply — `:CodingAgentCopy` is registered either way.
-
-## Command
-
-`:CodingAgentCopy` copies a ref for the current line, or for the range it is given:
-
-```vim
-:CodingAgentCopy               " current line     -> lua/init.lua:12
-:'<,'>CodingAgentCopy          " visual selection -> lua/init.lua:12-20
-:10,20CodingAgentCopy          " explicit range   -> lua/init.lua:10-20
-```
-
-Pressing `:` in visual mode inserts `'<,'>` for you, so `:CodingAgentCopy<CR>` from a selection just works.
-
-Any config key can be overridden for a single invocation as `key=value` (tab-completes):
-
-```vim
-:'<,'>CodingAgentCopy path_style=absolute
-:'<,'>CodingAgentCopy prefix=@ path_style=git
-:CodingAgentCopy notify=false
-```
-
-Overridable from the command line: `path_style`, `base_dir`, `prefix`, `suffix`, `notify`.
 
 ## Configuration
 
@@ -49,13 +25,13 @@ Defaults:
 
 ```lua
 require("coding-agent-copy").setup({
-  path_style = "relative",
-  base_dir = nil,
-  prefix = "",
-  suffix = "",
-  registers = { "+", '"' },
-  notify = true,
-  command = "CodingAgentCopy",
+    path_style = "relative",
+    base_dir = nil,
+    prefix = "",
+    suffix = "",
+    registers = { "+", '"' },
+    notify = true,
+    command = "CodingAgentCopy",
 })
 ```
 
@@ -89,8 +65,8 @@ Absolute paths prefixed with `@`:
 
 ```lua
 require("coding-agent-copy").setup({
-  path_style = "absolute",
-  prefix = "@",
+    path_style = "absolute",
+    prefix = "@",
 })
 -- @/home/me/proj/lua/init.lua:3-7
 ```
@@ -99,7 +75,7 @@ Always relative to a fixed monorepo root:
 
 ```lua
 require("coding-agent-copy").setup({
-  base_dir = "~/GitHub/personal/monorepo",
+    base_dir = "~/GitHub/personal/monorepo",
 })
 -- packages/app/lua/init.lua:3-7
 ```
@@ -108,9 +84,9 @@ Compute the base directory per buffer:
 
 ```lua
 require("coding-agent-copy").setup({
-  base_dir = function(abs)
-    return abs:match("^(.*/packages/[^/]+)/") or vim.fn.getcwd()
-  end,
+    base_dir = function(abs)
+        return abs:match("^(.*/packages/[^/]+)/") or vim.fn.getcwd()
+    end,
 })
 ```
 
@@ -118,8 +94,8 @@ Clipboard only, no in-editor register, no notification:
 
 ```lua
 require("coding-agent-copy").setup({
-  registers = { "+" },
-  notify = false,
+    registers = { "+" },
+    notify = false,
 })
 ```
 
@@ -129,11 +105,11 @@ require("coding-agent-copy").setup({
 
 ```lua
 vim.keymap.set("x", "<leader>y", function()
-  require("coding-agent-copy").yank_range_ref()
+    require("coding-agent-copy").yank_range_ref()
 end, { desc = "Yank code ref" })
 
 vim.keymap.set("x", "<leader>Y", function()
-  require("coding-agent-copy").yank_range_ref({ path_style = "absolute", prefix = "@" })
+    require("coding-agent-copy").yank_range_ref({ path_style = "absolute", prefix = "@" })
 end, { desc = "Yank absolute code ref" })
 ```
 
